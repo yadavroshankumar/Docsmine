@@ -41,3 +41,25 @@ class UserOut(BaseModel):
     occupation: str
     purpose: str
     created_at: datetime
+
+class DocumentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    title: str
+    filename: str
+    status: str
+    error: str | None
+    page_count: int | None
+    file_size: int
+    created_at: datetime
+
+
+class PageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    pdf_page: int
+    printed_page: str | None
+    header_text: str | None
+    footer_text: str | None
+    text: str

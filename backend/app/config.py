@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-change-me"
     access_token_expire_minutes: int = 60
     encryption_key: str = ""
+    upload_dir: str = "uploads"
+    max_upload_mb: int = 50
 
 
 settings = Settings()
