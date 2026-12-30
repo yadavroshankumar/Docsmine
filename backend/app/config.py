@@ -7,6 +7,9 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://docmine:docmine@localhost:5432/docmine"
 
     model_config = SettingsConfigDict(env_file=".env")
+    secret_key: str = "dev-only-change-me"
+    access_token_expire_minutes: int = 60
+    encryption_key: str = ""
 
 
 settings = Settings()

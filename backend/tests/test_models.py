@@ -3,7 +3,7 @@ from app.models import EMBEDDING_DIM, Base
 
 def test_all_tables_registered():
     assert set(Base.metadata.tables) == {
-        "documents", "pages", "chunks", "chat_sessions", "messages", "events",
+        "documents", "pages", "chunks", "chat_sessions", "messages", "events","users","user_api_keys",
     }
 
 
