@@ -25,12 +25,18 @@ def _uuid_pk() -> Mapped[uuid.UUID]:
 
 class Document(Base):
     __tablename__ = "documents"
+    __table_args__ = (UniqueConstraint("user_id", "sha256"),)
 
     id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     title: Mapped[str] = mapped_column(String(500))
-    filename: Mapped[str] = mapped_column(String(500))
+    filename: Mapped[str] = mapped_column(String(500))  # display only, never used in file paths
     status: Mapped[str] = mapped_column(String(30), default="uploaded")
+    error: Mapped[str | None] = mapped_column(Text)
     page_count: Mapped[int | None] = mapped_column(Integer)
+    file_path: Mapped[str] = mapped_column(String(1000))  # relative to UPLOAD_DIR
+    file_size: Mapped[int] = mapped_column(Integer)
+    sha256: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     pages: Mapped[list["Page"]] = relationship(back_populates="document", cascade="all, delete-orphan")
@@ -44,7 +50,9 @@ class Page(Base):
     id: Mapped[uuid.UUID] = _uuid_pk()
     document_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
     pdf_page: Mapped[int] = mapped_column(Integer)
-    printed_page: Mapped[str | None] = mapped_column(String(20))  # "xii", "45", or None
+    printed_page: Mapped[str | None] = mapped_column(String(20))  # filled in Step 5
+    header_text: Mapped[str | None] = mapped_column(Text)
+    footer_text: Mapped[str | None] = mapped_column(Text)
     text: Mapped[str] = mapped_column(Text)
 
     document: Mapped[Document] = relationship(back_populates="pages")
